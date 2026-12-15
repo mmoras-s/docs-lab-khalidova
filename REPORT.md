@@ -105,6 +105,8 @@ docs-as-code не является отдельным стандартом ISO. 
 
 ## Источники
 
+Три приведённых ниже адреса ISO возвращают HTTP 403 автоматическому проверяющему GitHub Actions. Только они исключены из HTTP-проверки; проверки внутренних ссылок сохранены.
+
 - Выданные Lab-Docs.docx и starter: src/, configs/default.yaml, tests/test_delivery.py.
 - [ISO/IEC/IEEE 26514:2022](https://www.iso.org/standard/77451.html).
 - [ISO/IEC/IEEE 42010:2022](https://www.iso.org/standard/74393.html).
