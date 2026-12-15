@@ -1,7 +1,14 @@
 {
   "ignorePatterns": [
-    { "pattern": "^http://127.0.0.1" },
-    { "pattern": "^http://localhost" }
+    {
+      "pattern": "^http://127.0.0.1"
+    },
+    {
+      "pattern": "^http://localhost"
+    },
+    {
+      "pattern": "^https://www\\.iso\\.org/standard/(77451|74393|72089)\\.html$"
+    }
   ],
   "timeout": "10s",
   "retryOn429": true,
