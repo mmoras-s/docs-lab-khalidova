@@ -1,0 +1,6 @@
+src/delivery.py: unchanged; SHA-256 b9d5a3e51536aeba95b865e6d908ed887a6661c2dc25340fff2b1e9f715b4adf
+src/cli.py: unchanged; SHA-256 bb4dbed2e03cb2694a8379fe8478daff6e36d4dced3ccdd65c6e0a533828cc41
+src/logger.py: unchanged; SHA-256 8e128388234422279b45c43e5d7083b38cda52b137032ec801951f61a1431b7b
+src/config.py: unchanged; SHA-256 d3e8f77a3511284bf3dcf7b3ce8c3dcedc93812ce4720c86dd84a034111ecb6b
+tests/test_delivery.py: unchanged; SHA-256 806173a55a2bfa3fa87a75b4147a5cdd705ab75ef552818088c2b3f02a38865d
+configs/default.yaml: unchanged; SHA-256 e953c8f4f366d56d74bc1ef29b561f4cefe7f44531e1f752724885129833cece

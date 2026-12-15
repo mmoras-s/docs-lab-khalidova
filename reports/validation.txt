@@ -1,0 +1,214 @@
+Проверка 15.12.2026, Python 3.12.16; PyYAML 6.0.2; pytest 8.3.3.
+
+$ pytest -q
+............                                                             [100%]
+Exit code: 0
+
+[P01] PASS
+$ python -m src.cli --weight 1 --distance 10
+stdout:
+Стоимость: 200.00 ₽
+stderr:
+2026-12-15 15:36:14,656 [INFO] delivery: Calculated: weight=1.00 distance=10.00 express=False insurance=False total=200.00
+Exit code: 0; expected: 0
+
+[P02] PASS
+$ python -m src.cli --weight 2.5 --distance 15 --express
+stdout:
+Стоимость: 520.00 ₽
+stderr:
+2026-12-15 15:36:14,745 [INFO] delivery: Calculated: weight=2.50 distance=15.00 express=True insurance=False total=520.00
+Exit code: 0; expected: 0
+
+[P03] PASS
+$ python -m src.cli --weight 1 --distance 10 --insurance
+stdout:
+Стоимость: 210.00 ₽
+stderr:
+2026-12-15 15:36:14,838 [INFO] delivery: Calculated: weight=1.00 distance=10.00 express=False insurance=True total=210.00
+Exit code: 0; expected: 0
+
+[P04] PASS
+$ python -m src.cli --weight 1 --distance 10 --express --insurance
+stdout:
+Стоимость: 270.00 ₽
+stderr:
+2026-12-15 15:36:14,922 [INFO] delivery: Calculated: weight=1.00 distance=10.00 express=True insurance=True total=270.00
+Exit code: 0; expected: 0
+
+[P05] PASS
+$ python -m src.cli --weight 0.05 --distance 15
+stdout:
+stderr:
+2026-12-15 15:36:15,018 [ERROR] delivery: Validation failed: weight must be in 0.1..50
+Ошибка ввода: weight must be in 0.1..50
+Exit code: 1; expected: 1
+
+[P06] PASS
+$ python -m src.cli --weight 51 --distance 15
+stdout:
+stderr:
+2026-12-15 15:36:15,134 [ERROR] delivery: Validation failed: weight must be in 0.1..50
+Ошибка ввода: weight must be in 0.1..50
+Exit code: 1; expected: 1
+
+[P07] PASS
+$ python -m src.cli --weight 1 --distance 0
+stdout:
+stderr:
+2026-12-15 15:36:15,263 [ERROR] delivery: Validation failed: distance must be in 1..1000
+Ошибка ввода: distance must be in 1..1000
+Exit code: 1; expected: 1
+
+[P08] PASS
+$ python -m src.cli --weight 1 --distance 1001
+stdout:
+stderr:
+2026-12-15 15:36:15,346 [ERROR] delivery: Validation failed: distance must be in 1..1000
+Ошибка ввода: distance must be in 1..1000
+Exit code: 1; expected: 1
+
+[P09] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/nope.yaml
+stdout:
+stderr:
+Ошибка конфигурации: Config file not found: /tmp/tmpoe7bk9b5/nope.yaml
+Exit code: 2; expected: 2
+
+[P10] PASS
+$ python -m src.cli --weight abc --distance 10
+stdout:
+stderr:
+usage: delivery-cli [-h] --weight WEIGHT --distance DISTANCE [--express]
+                    [--insurance] [--config CONFIG]
+delivery-cli: error: argument --weight: invalid float value: 'abc'
+Exit code: 2; expected: 2
+
+[P11] PASS
+$ python -m src.cli --weight 1
+stdout:
+stderr:
+usage: delivery-cli [-h] --weight WEIGHT --distance DISTANCE [--express]
+                    [--insurance] [--config CONFIG]
+delivery-cli: error: the following arguments are required: --distance
+Exit code: 2; expected: 2
+
+[P12] PASS
+$ python -m src.cli --help
+stdout:
+usage: delivery-cli [-h] --weight WEIGHT --distance DISTANCE [--express]
+                    [--insurance] [--config CONFIG]
+
+Расчёт стоимости доставки
+
+options:
+  -h, --help           show this help message and exit
+  --weight WEIGHT      Вес груза, кг (0.1..50)
+  --distance DISTANCE  Расстояние, км (1..1000)
+  --express            Экспресс-доставка (+30%)
+  --insurance          Страхование (+5%)
+  --config CONFIG      Путь к YAML-конфигу
+stderr:
+Exit code: 0; expected: 0
+
+[P13] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/syntax.yaml
+stdout:
+stderr:
+Ошибка конфигурации: Invalid YAML in /tmp/tmpoe7bk9b5/syntax.yaml: while parsing a flow node
+expected the node content, but found '<stream end>'
+  in "/tmp/tmpoe7bk9b5/syntax.yaml", line 1, column 11
+Exit code: 2; expected: 2
+
+[P14] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/root.yaml
+stdout:
+stderr:
+Ошибка конфигурации: Config root must be a mapping
+Exit code: 2; expected: 2
+
+[P15] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/missing.yaml
+stdout:
+stderr:
+Ошибка конфигурации: Missing required section: tariffs
+Exit code: 2; expected: 2
+
+[P16] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/missing-limits.yaml
+stdout:
+stderr:
+Ошибка конфигурации: Missing required section: limits
+Exit code: 2; expected: 2
+
+[P17] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/tariffs.yaml
+stdout:
+stderr:
+2026-12-15 15:36:16,140 [ERROR] delivery: Unexpected error
+Traceback (most recent call last):
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/cli.py", line 61, in main
+    total = calculate(args.weight, args.distance,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/delivery.py", line 66, in calculate
+    subtotal = base_cost(weight_kg, tariffs) + distance_cost(distance_km, tariffs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/delivery.py", line 46, in base_cost
+    included = tariffs["weight_included_kg"]
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'weight_included_kg'
+Внутренняя ошибка: 'weight_included_kg'
+Exit code: 3; expected: 3
+
+[P18] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/limits.yaml
+stdout:
+stderr:
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/cli.py", line 77, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/cli.py", line 54, in main
+    validate(args.weight, args.distance, cfg["limits"])
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/delivery.py", line 35, in validate
+    w_min, w_max = limits["weight_min"], limits["weight_max"]
+                   ~~~~~~^^^^^^^^^^^^^^
+KeyError: 'weight_min'
+Exit code: 1; expected: 1
+
+[P19] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/logger.yaml
+stdout:
+stderr:
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/cli.py", line 77, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/cli.py", line 48, in main
+    logger = setup_logger(
+             ^^^^^^^^^^^^^
+  File "/workspace/scratch/8fd58a9562e5/result/Lab_8_Docs/src/logger.py", line 34, in setup_logger
+    file_handler = logging.FileHandler(log_file, encoding="utf-8")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/logging/__init__.py", line 1231, in __init__
+    StreamHandler.__init__(self, self._open())
+                                 ^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/logging/__init__.py", line 1263, in _open
+    return open_func(self.baseFilename, self.mode,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpoe7bk9b5/absent/delivery.log'
+Exit code: 1; expected: 1
+
+[P20] PASS
+$ python -m src.cli --weight 1 --distance 10 --config /tmp/tmpoe7bk9b5/log.yaml
+stdout:
+Стоимость: 200.00 ₽
+stderr:
+2026-12-15 15:36:16,444 [INFO] delivery: Calculated: weight=1.00 distance=10.00 express=False insurance=False total=200.00
+Exit code: 0; expected: 0
+
+[P20 file] PASS: запись Calculated присутствует также в файле журнала.
